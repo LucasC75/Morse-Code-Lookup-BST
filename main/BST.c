@@ -1,96 +1,85 @@
-// bst.c
-// Implements the Binary Search Tree: create a node, insert, search, print, and free.
+#include <stdio.h>    
+#include <stdlib.h>    
+#include <string.h>   
+#include "bst.h"     
 
-#include <stdio.h>     // For printf()
-#include <stdlib.h>    // For malloc() and free()
-#include <string.h>    // For strncpy()
-#include "bst.h"       // For the BSTNode structure and the function prototypes
 
-// Creates one new node on the heap and returns a pointer to it
 BSTNode *createNode(char character, const char *morseCode)
 {
-    BSTNode *newNode = malloc(sizeof(BSTNode));   // Ask for enough memory to hold one node
+    BSTNode *newNode = malloc(sizeof(BSTNode));   
 
-    if (newNode == NULL)                          // malloc() returns NULL if memory ran out
+    if (newNode == NULL)                       
     {
-        printf("Error: memory allocation failed.\n");   // Tell the user what went wrong
-        return NULL;                                     // Return NULL so the caller knows it failed
+        printf("Error: memory allocation failed.\n");  
+        return NULL;                                     
     }
 
-    newNode->character = character;               // Store the English character
+    newNode->character = character;               
     strncpy(newNode->morseCode, morseCode, 9);    // Copy up to 9 Morse symbols into the array
-    newNode->morseCode[9] = '\0';                 // Last slot is always '\0' so the string always ends
-    newNode->left = NULL;                         // No left child yet
-    newNode->right = NULL;                        // No right child yet
+    newNode->morseCode[9] = '\0';                
+    newNode->left = NULL;                         
+    newNode->right = NULL;                     
 
-    return newNode;                               // Hand the finished node back
+    return newNode;                              
 }
 
-// Inserts a character into the tree and returns the (possibly new) root
+
 BSTNode *insertNode(BSTNode *root, char character, const char *morseCode)
 {
-    if (root == NULL)                             // Found an empty spot in the tree...
-    {
-        return createNode(character, morseCode);  // ...so make the new node here
+    if (root == NULL){
+        return createNode(character, morseCode); 
     }
 
-    if (character < root->character)              // Smaller character? It belongs on the left
-    {
-        root->left = insertNode(root->left, character, morseCode);    // Keep going down the left side
+    if (character < root->character){
+        root->left = insertNode(root->left, character, morseCode);    
     }
-    else if (character > root->character)         // Larger character? It belongs on the right
-    {
-        root->right = insertNode(root->right, character, morseCode);  // Keep going down the right side
+    else if (character > root->character){
+        root->right = insertNode(root->right, character, morseCode);  
     }
-    // If the character is EQUAL, it is a duplicate, so we do nothing (no new node)
+   
 
-    return root;                                  // Return this node so the links above stay the same
+    return root;                                 
 }
 
-// Recursively searches for a character; returns its Morse code or NULL
+
 const char *searchMorse(const BSTNode *root, char character)
 {
-    if (root == NULL)                             // Reached the end of a branch...
-    {
-        return NULL;                              // ...so the character is not in the tree
+    if (root == NULL){
+        return NULL;                             
     }
 
-    if (character == root->character)             // Found the character
-    {
-        return root->morseCode;                   // Return its Morse code string
+    if (character == root->character){
+        return root->morseCode;                  
     }
 
-    if (character < root->character)              // Target is smaller...
-    {
-        return searchMorse(root->left, character);    // ...so search the left subtree
+    if (character < root->character){
+        return searchMorse(root->left, character);   
     }
 
-    return searchMorse(root->right, character);   // Otherwise it is larger, so search the right subtree
+    return searchMorse(root->right, character);  
 }
 
-// Prints the tree in order: left subtree, current node, right subtree
+
 void printInOrder(const BSTNode *root)
 {
-    if (root == NULL)                             // Empty branch: nothing to print
-    {
-        return;                                   // Go back up
+    if (root == NULL){
+        return;                                 
     }
 
-    printInOrder(root->left);                     // 1. Print everything smaller first
-    printf("%c : %s\n", root->character, root->morseCode);   // 2. Print this node, e.g. "A : .-"
-    printInOrder(root->right);                    // 3. Print everything larger last
+    printInOrder(root->left);                     
+    printf("%c : %s\n", root->character, root->morseCode);   
+    printInOrder(root->right);                   
 }
 
-// Frees every node: left subtree, right subtree, then the current node
-void freeTree(BSTNode *root)
-{
-    if (root == NULL)                             // Empty branch: nothing to free
-    {
-        return;                                   // Go back up
+
+void freeTree(BSTNode *root){
+    if (root == NULL){
+        return;                                 
     }
 
-    freeTree(root->left);                         // 1. Free the whole left subtree
-    freeTree(root->right);                        // 2. Free the whole right subtree
-    free(root);                                   // 3. Free this node last (its children are already gone)
+    freeTree(root->left);                       
+    freeTree(root->right);                       
+    free(root);                                  
 }
+
 
