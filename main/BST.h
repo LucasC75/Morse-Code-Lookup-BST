@@ -1,7 +1,7 @@
 #ifndef BST_H                
 #define BST_H                
 
-// One node of the Binary Search Tree
+
 typedef struct BSTNode {
     char character;          
     char morseCode[10];     
